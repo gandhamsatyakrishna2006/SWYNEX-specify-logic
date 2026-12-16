@@ -1,5 +1,5 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input (0 1 1 1),1,1,PASS,Terminal output
-T02,Enable disabled (0 0 1 1),0,0,PASS,Terminal output
-T03,Reset asserted (1 1 1 1),0,0,PASS,Terminal output
-T04,Unknown input (0 1 X 1),X,X,PASS,Terminal output
+T01,Normal input (0 1 1 1),1,1,PASS,Terminal simulation output
+T02,Missing or empty input,Not specified,Not tested,NOT TESTED,Missing input behavior is not defined in supplied data
+T03,Constraint violation (reset=1),0,0,PASS,Terminal simulation output
+T04,Enable disabled (0 0 1 1),0,0,PASS,Terminal simulation output

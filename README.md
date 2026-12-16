@@ -1,60 +1,69 @@
-# Digital Logic Controller – VLSI Internship
+SWYNEX VLSI Internship – Task 1: Specify Logic
 
-## 1. Project Objective
-The objective of this project is to design and validate a simple digital logic controller using Verilog HDL.
+1. Project Objective
 
-## 2. Inputs and Output
+To derive a digital logic function from the supplied synthetic practice dataset, create its truth table, implement the logic using Verilog HDL, and verify its behaviour through simulation.
 
-| Signal | Description |
-|---|---|
-| reset | Reset input |
-| enable | Enable input |
-| input_a | Input A |
-| input_b | Input B |
-| Y | Output |
+2. Input and Output Signals
 
-## 3. Boolean Expression
+- reset
+- enable
+- input_a
+- input_b
+- Y (Output)
+
+3. Derived Boolean Expression
+
+Based on the 16 rows in the supplied practice dataset:
 
 Y = (~reset) & enable & input_a & input_b
 
-The output becomes HIGH only when reset=0, enable=1, input_a=1 and input_b=1.
+The output is 1 only when reset = 0, enable = 1, input_a = 1, and input_b = 1.
 
-## 4. Design Assumptions
-- Reset is assumed to be active HIGH.
-- When reset=1, output Y is 0.
-- No clock input is specified in the provided dataset.
-- Therefore, the current design is treated as a combinational circuit.
-- Synchronous or asynchronous reset behavior is not specified.
+4. Design Assumptions
 
-## 5. Tools Used
-- Ubuntu 20.04.6 LTS
+- Reset is assumed to be active-high.
+- When reset = 1, output Y is 0.
+- No clock signal is included in the supplied dataset.
+- The implemented design is combinational.
+- Synchronous or asynchronous reset behaviour is not specified.
+- The Boolean expression is derived from the supplied expected-output values and should be confirmed if required by the mentor.
+
+5. Tools Used
+
+- Ubuntu Linux
 - Visual Studio Code
+- Verilog HDL
 - Icarus Verilog
 - GTKWave
 
-## 6. Project Files
-- logic_design.v – Verilog design
-- logic_design_tb.v – Testbench
-- truth_table.csv – Complete truth table
-- assumptions.txt – Design assumptions
-- validation_results.csv – Simulation validation results
-- logic_wave.vcd – Waveform data
-- waveform_evidence.png – Waveform screenshot
+6. Project Files
 
-## 7. Validation Summary
+- logic_design.v – Verilog design.
+- logic_design_tb.v – Simulation testbench.
+- truth_table.csv – Complete truth table.
+- assumptions.txt – Design assumptions.
+- validation_results.csv – Validation records.
+- logic_wave.vcd – Simulation waveform data.
+- waveform_evidence.png – Waveform screenshot.
 
-Four simulation cases were checked:
-1. Normal input – Expected 1, Observed 1.
-2. Enable disabled – Expected 0, Observed 0.
-3. Reset asserted – Expected 0, Observed 0.
-4. Unknown input – Expected X, Observed X.
+7. Validation
 
-All four observed results matched their expected simulation results.
+Three simulation cases were executed:
 
-## 8. Limitations
-- The unknown input test represents an undefined digital input (X). It is not exactly equivalent to a blank or missing CSV field.
-- Missing or empty input handling requires a separately defined specification.
-- Clock-based and sequential behavior are not included because no clock signal is provided.
+1. Normal input – PASS.
+2. Enable disabled – PASS.
+3. Reset asserted – PASS.
 
-## 9. Conclusion
-The Boolean logic was implemented using Verilog HDL and successfully simulated using Icarus Verilog. The simulation output was inspected using GTKWave.
+Missing or empty input behaviour has not been tested because it is not defined in the supplied dataset.
+
+8. Limitations
+
+- The dataset is synthetic practice data.
+- Clock behaviour is not specified.
+- Reset timing behaviour is not specified.
+- Missing-input handling requires clarification.
+
+9. Conclusion
+
+The derived logic was implemented using Verilog HDL and verified using Icarus Verilog. The generated waveform was inspected using GTKWave.
