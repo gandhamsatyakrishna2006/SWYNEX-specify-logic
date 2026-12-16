@@ -1,0 +1,26 @@
+TASK 1: SPECIFY LOGIC
+Clock and Reset Assumptions
+
+1. The given design has four inputs:
+   reset, enable, input_a and input_b.
+
+2. The output signal is Y.
+
+3. Reset is assumed to be active-high.
+   When reset = 1, output Y = 0.
+
+4. When reset = 0, the output depends on
+   enable, input_a and input_b.
+
+5. The output becomes 1 only when:
+   reset = 0
+   enable = 1
+   input_a = 1
+   input_b = 1
+
+6. No clock signal is provided in the dataset.
+   Therefore, the current logic is treated
+   as a combinational circuit.
+
+7. Synchronous or asynchronous reset behaviour
+   cannot be determined from the supplied data.
